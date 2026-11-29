@@ -121,13 +121,10 @@
       <h3>Share your thoughts</h3>
       <p class="note">Your comment goes to our team. We may share some here, with your first name only.</p>
       <p class="thanks">Thank you. We read every comment.</p>
-      <form action="https://formsubmit.co/kayboldllc@gmail.com" method="POST">
+      <form action="https://formspree.io/f/xkjrapwk" method="POST">
         <input type="hidden" name="_subject" value="New comment: How to Make a Date Night Gift Basket for Your Partner">
         <input type="hidden" name="Post" value="https://outloudtogether.com/date-night-gift-basket-for-your-partner.html">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://outloudtogether.com/date-night-gift-basket-for-your-partner.html?comment=sent#comments">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
         <label for="c-name">First name</label>
         <input type="text" id="c-name" name="Name" required maxlength="60">
         <label for="c-text">Comment</label>
@@ -135,7 +132,13 @@
         <button class="btn" type="submit">Send comment</button>
       </form>
     </section>
-    <script>if(location.search.indexOf('comment=sent')>-1)document.getElementById('comments').classList.add('sent')</script>
+    <script>
+    (function(){var s=document.getElementById('comments'),f=s.querySelector('form'),b=f.querySelector('button');
+    f.addEventListener('submit',function(e){e.preventDefault();b.disabled=true;b.textContent='Sending...';
+    fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){
+    if(r.ok){s.classList.add('sent');f.reset();b.textContent='Sent';}else{throw 0}}).catch(function(){
+    b.disabled=false;b.textContent='Send comment';alert('Sorry, your comment did not send. Please try again.');});});})();
+    </script>
 
     <div class="cta">
       <h3>Out Loud Together is coming soon</h3>
