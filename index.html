@@ -54,6 +54,9 @@
   .btn-solid:hover{background:var(--site-deep);border-color:var(--site-deep)}
   .btn-line{color:var(--site);background:transparent}
   .btn-line:hover{background:var(--site);color:#fff}
+  .draw-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .draw-actions .btn{font-size:14px;padding:12px 18px}
+  #shareMsg{display:block;font-size:13px;margin-top:8px;min-height:1em}
 
   /* ---------- The card (original design) ---------- */
   .card{background:var(--card);border-radius:14px;aspect-ratio:5/7;width:260px;color:#fff;
@@ -368,6 +371,21 @@
     {theme:"Spark", num:"12", q:"What is something about me you understand differently now than when we first met?"}
   ];
   const TOTAL = 108;
+  // Share a question with your partner: phone share sheet (text, WhatsApp, etc.) or copy as a fallback
+  function shareQuestion(q){
+    const url = 'https://outloudtogether.com/#draw';
+    const text = `Ask me this: "${q}"\n\nA question from Out Loud Together, conversation cards for queer couples. Draw one yourself:`;
+    const m = document.getElementById('shareMsg');
+    if (navigator.share) {
+      navigator.share({title:'A question for us', text, url}).catch(()=>{});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text + ' ' + url).then(
+        () => { m.textContent = 'Copied. Paste it in a text to your partner.'; },
+        () => { m.textContent = 'Copy this: ' + q; });
+    } else {
+      m.textContent = 'Copy this: ' + q;
+    }
+  }
   let i = -1;
   const el = document.getElementById('card');
   const note = document.getElementById('draw-note');
@@ -377,9 +395,11 @@
       const c = cards[i];
       el.classList.add('face');
       el.innerHTML = `<span class="tag">${c.theme} &middot; ${c.num}/105</span><span class="q">${c.q}</span><span class="foot">${i < cards.length-1 ? 'Tap for another' : 'Out Loud Together'}</span>`;
-      note.innerHTML = i === cards.length-1
-        ? `That's all we're sharing for now. ${TOTAL - cards.length} more are in the deck.<br><a class="btn btn-solid" href="#notify">Email me when it's on Amazon</a>`
-        : `Like that one? There are over 100 more in the deck.<br><a class="btn btn-solid" href="#notify">Email me when it's on Amazon</a>`;
+      const lead = i === cards.length-1
+        ? `That's all we're sharing for now. ${TOTAL - cards.length} more are in the deck.`
+        : `Like that one? There are over 100 more in the deck.`;
+      note.innerHTML = `${lead}<span class="draw-actions"><button type="button" class="btn btn-line" id="shareBtn">Send this question to your partner</button><a class="btn btn-solid" href="#notify">Email me when it's on Amazon</a></span><span id="shareMsg" aria-live="polite"></span>`;
+      document.getElementById('shareBtn').addEventListener('click', () => shareQuestion(c.q));
     } else {
       document.getElementById('notify').scrollIntoView({behavior:'smooth'});
     }
