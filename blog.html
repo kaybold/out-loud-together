@@ -33,7 +33,21 @@
   .navlinks a.plain:hover{color:var(--gold-ink)}
   header.page{padding:56px 0 40px;text-align:center}
   header.page h1{font-size:clamp(34px,4.4vw,52px);margin-bottom:12px}
-  .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px;padding-bottom:88px}
+  .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px;padding-bottom:64px}
+  .cats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:48px}
+  .cats a{text-decoration:none;font-size:14px;font-weight:500;color:var(--site);border:1.5px solid var(--site);border-radius:999px;padding:9px 16px;transition:.2s}
+  .cats a:hover{background:var(--site);color:#fff}
+  .cat{scroll-margin-top:90px}
+  .post-list{list-style:disc;margin:0 0 56px 22px;max-width:760px}
+  .post-list li{margin-bottom:18px;padding-left:4px}
+  .post-list li::marker{color:var(--ink)}
+  .post-list a{font-size:18px;font-weight:500;color:var(--site);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+  .post-list a:hover{color:var(--gold-ink)}
+  .post-list span{display:block;font-size:15px;color:var(--muted);margin-top:4px}
+  .cat,.cats{max-width:760px;margin-left:auto;margin-right:auto}
+  .cat-sub{margin-bottom:18px}
+  .cat-title{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
+  .cat-sub{margin-bottom:24px}
   .post-card{display:block;text-decoration:none;background:var(--tint);border-radius:16px;padding:32px 28px;transition:transform .2s}
   .post-card:hover{transform:translateY(-3px)}
   .post-card .date{font-size:13px;color:var(--muted)}
@@ -90,201 +104,72 @@
 <header class="page">
   <div class="narrow">
     <p class="eyebrow">The Out Loud Together blog</p>
-    <h1>Why this deck</h1>
+    <h1>Questions, gifts and stories for queer couples</h1>
     <p class="muted">Questions, date night ideas and gift ideas for queer couples, and why we made Out Loud Together.</p>
   </div>
 </header>
 
 <main class="wrap">
-  <div class="posts">
-    <!-- NEW POST: copy the block below, put it at the TOP of this list, and change the link, date, title and summary -->
-    <a class="post-card" href="gifts.html">
-      <span class="date">December 2026</span>
-      <h2>Gifts for Queer Couples: All Our Gift Guides</h2>
-      <p>Valentine’s Day, weddings, anniversaries, date nights and more, all in one place.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="wedding-engagement-gifts-for-queer-couples.html">
-      <span class="date">December 2026</span>
-      <h2>Wedding and Engagement Gifts for Queer Couples</h2>
-      <p>Ideas that fit any couple, plus what to skip, like “Mr. & Mrs.” items.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="how-many-lgbtq-adults-us.html">
-      <span class="date">December 2026</span>
-      <h2>How Many LGBTQ+ Adults Are in the U.S.? The Latest Numbers</h2>
-      <p>About 9% of U.S. adults identify as LGBTQ+, more than double the share in 2012.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="valentines-day-date-ideas-lgbtq-couples.html">
-      <span class="date">December 2026</span>
-      <h2>Valentine’s Day Date Ideas for LGBTQ+ Couples</h2>
-      <p>Nights in, nights out, queer events, and low-budget ideas that still feel special.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="coming-out-to-family-together.html">
-      <span class="date">December 2026</span>
-      <h2>Coming Out to Family Together: What to Talk About First</h2>
-      <p>Questions queer couples can talk through before telling family, so you face it as a team.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="one-year-anniversary-questions.html">
-      <span class="date">December 2026</span>
-      <h2>One-Year Anniversary Questions to Ask Your Partner</h2>
-      <p>Look back at your first year, celebrate what you’ve built, and talk about what’s next.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="long-distance-relationship-questions.html">
-      <span class="date">December 2026</span>
-      <h2>Long-Distance Relationship Questions: 25 to Ask Your Partner</h2>
-      <p>Twenty-five questions for video calls and late-night texts when you’re miles apart.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="how-to-write-wedding-vows-queer-wedding.html">
-      <span class="date">December 2026</span>
-      <h2>How to Write Wedding Vows for a Same-Sex or Queer Wedding</h2>
-      <p>A simple, step-by-step way to write personal vows for a same-sex or queer wedding.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="questions-before-getting-engaged.html">
-      <span class="date">December 2026</span>
-      <h2>Questions to Ask Before Getting Engaged: A Guide for Queer Couples</h2>
-      <p>Money, family, kids, names, and who proposes: what queer couples can talk through before getting engaged.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="deep-questions-for-couples.html">
-      <span class="date">December 2026</span>
-      <h2>Deep Questions for Couples: 25 Questions to Ask Your Partner</h2>
-      <p>Twenty-five deep questions to ask your partner, for the conversations you keep meaning to have.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="questions-to-ask-your-boyfriend.html">
-      <span class="date">December 2026</span>
-      <h2>Questions to Ask Your Boyfriend: 30 Questions for Gay and Queer Couples</h2>
-      <p>Thirty questions to ask your boyfriend, from playful to meaningful, written for gay and queer couples.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="questions-to-ask-your-girlfriend.html">
-      <span class="date">December 2026</span>
-      <h2>Questions to Ask Your Girlfriend: 30 Questions for Queer Couples</h2>
-      <p>Thirty questions to ask your girlfriend, from fun and flirty to deep, written for sapphic couples.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="valentines-day-gifts-for-queer-couples.html">
-      <span class="date">December 2026</span>
-      <h2>Valentine’s Day Gifts for Queer Couples: 10 Ideas That Feel Personal</h2>
-      <p>Ten thoughtful gift ideas for your girlfriend, boyfriend, or partner, plus a few that only make sense for queer couples.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="how-many-men-married-to-men-us.html">
-      <span class="date">December 2026</span>
-      <h2>How Many Men Are Married to Men in the U.S.? What the Numbers Show</h2>
-      <p>About 386,000 U.S. households were headed by two married men in 2024, up 46% in five years.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="how-many-same-sex-couples-us.html">
-      <span class="date">December 2026</span>
-      <h2>How Many Same-Sex Couples Live in the U.S.? The 2024 Numbers</h2>
-      <p>About 1.4 million U.S. households were headed by a same-sex couple in 2024, nearly double 2005.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="how-many-women-married-to-women-us.html">
-      <span class="date">December 2026</span>
-      <h2>How Many Women Are Married to Women in the U.S.? What the Numbers Show</h2>
-      <p>About 450,000 U.S. households were headed by two married women in 2024, up 48% in five years.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="couples-conversation-cards-road-trip.html">
-      <span class="date">December 2026</span>
-      <h2>How to Use Couples Conversation Cards on a Road Trip</h2>
-      <p>Let the passenger hold the deck, start with questions that fit the drive, and save the big ones for a stop.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="valentines-day-private-queer-relationship.html">
-      <span class="date">December 2026</span>
-      <h2>How to Celebrate Valentine’s Day When Your Relationship Is Private</h2>
-      <p>One of you wants to post the photo. The other wants to keep it between you. Talk it through before February 14.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="conversation-cards-for-a-partner-who-hates-games.html">
-      <span class="date">December 2026</span>
-      <h2>Can You Buy Conversation Cards for a Partner Who Hates Games?</h2>
-      <p>No rules, no scores. Pull one card while dinner’s in the oven, skip any you like, and stop whenever you want.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="questions-for-queer-couples-before-moving-in.html">
-      <span class="date">November 2026</span>
-      <h2>5 Questions Queer Couples Can Ask Before Moving In Together</h2>
-      <p>Talk through an ordinary Tuesday before you sign a lease: evenings, money, guests, space, and the habits you want to keep.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="anniversary-gifts-for-queer-couples.html">
-      <span class="date">November 2026</span>
-      <h2>Thoughtful Anniversary Gifts for Queer Couples Who’d Rather Do Something Together</h2>
-      <p>Go back to a place that meant something, give a photo with the story on the back, or give a date night they can open.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="queer-couples-card-game.html">
-      <span class="date">November 2026</span>
-      <h2>A Card Game for Queer Couples: What to Look For and How to Play</h2>
-      <p>What makes a good card game for queer couples, three questions to try tonight, and how to play.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="date-night-gift-basket-for-your-partner.html">
-      <span class="date">November 2026</span>
-      <h2>How to Make a Date Night Gift Basket for Your Partner</h2>
-      <p>One thing to eat, one thing to do, and an invitation they can say yes to.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="conversation-cards-gift-for-new-couples.html">
-      <span class="date">November 2026</span>
-      <h2>Are Conversation Cards a Good Gift for a New Couple?</h2>
-      <p>Buying a gift for someone you just started dating? How to tell if conversation cards feel right.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="holiday-card-messages-for-queer-couples.html">
-      <span class="date">November 2026</span>
-      <h2>What to Write in a Holiday Card for a Queer Couple</h2>
-      <p>Messages for a couple’s first holiday together, your chosen family, or your own partner.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="thanksgiving-questions-for-couples.html">
-      <span class="date">November 2026</span>
-      <h2>Questions to Ask Your Partner This Thanksgiving</h2>
-      <p>Six questions for the week of Thanksgiving, to tell each other what you’re grateful for out loud.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="who-to-spend-the-holidays-with.html">
-      <span class="date">October 2026</span>
-      <h2>How Do We Decide Who We Want to Spend the Holidays With?</h2>
-      <p>Before you say yes to whoever asks first, ask each other who you actually want to see.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="holidays-with-your-partners-family.html">
-      <span class="date">October 2026</span>
-      <h2>What to Talk About Before Spending the Holidays With Your Partner’s Family</h2>
-      <p>Four questions to ask each other while you’re still at home.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="date-night-gift-for-queer-couples.html">
-      <span class="date">October 2026</span>
-      <h2>A Date Night Gift for Queer Couples Who Already Have Everything</h2>
-      <p>A gift they can open after dinner and use that same night.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="why-more-conversations-matter.html">
-      <span class="date">August 2026</span>
-      <h2>Why More Conversations Matter in Our Relationships</h2>
-      <p>Even after years together, there's still so much we can learn about each other.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-    <a class="post-card" href="our-story.html">
-      <span class="date">August 2026</span>
-      <h2>Our story: why we created conversation cards with queer couples in mind</h2>
-      <p>Every relationship has its own story. Here's why we made a deck that makes room for queer experiences in everyday conversations about love.</p>
-      <span class="more">Read more &rarr;</span>
-    </a>
-  </div>
+  <nav class="cats" aria-label="Blog sections"><a href="#love">Love &amp; Relationships</a><a href="#gifts">Weddings &amp; Gifts</a><a href="#queer-life">Queer Life</a><a href="#research">Research &amp; Insights</a></nav>
+  <section class="cat" id="love">
+    <h2 class="cat-title">Love &amp; Relationships</h2>
+    <p class="muted cat-sub">Questions and ideas for the conversations you keep meaning to have.</p>
+    <ul class="post-list">
+    <!-- NEW POST in Love & Relationships: copy a line below, put it at the TOP of this section, and change the link, title and summary -->
+      <li><a href="questions-to-ask-your-girlfriend.html">Questions to Ask Your Girlfriend: 30 Questions for Queer Couples</a><span>Thirty questions to ask your girlfriend, from fun and flirty to deep, written for sapphic couples.</span></li>
+      <li><a href="questions-to-ask-your-boyfriend.html">Questions to Ask Your Boyfriend: 30 Questions for Gay and Queer Couples</a><span>Thirty questions to ask your boyfriend, from playful to meaningful, written for gay and queer couples.</span></li>
+      <li><a href="deep-questions-for-couples.html">Deep Questions for Couples: 25 Questions to Ask Your Partner</a><span>Twenty-five deep questions to ask your partner, for the conversations you keep meaning to have.</span></li>
+      <li><a href="long-distance-relationship-questions.html">Long-Distance Relationship Questions: 25 to Ask Your Partner</a><span>Twenty-five questions for video calls and late-night texts when you’re miles apart.</span></li>
+      <li><a href="one-year-anniversary-questions.html">One-Year Anniversary Questions to Ask Your Partner</a><span>Look back at your first year, celebrate what you’ve built, and talk about what’s next.</span></li>
+      <li><a href="couples-conversation-cards-road-trip.html">How to Use Couples Conversation Cards on a Road Trip</a><span>Let the passenger hold the deck, start with questions that fit the drive, and save the big ones for a stop.</span></li>
+      <li><a href="conversation-cards-for-a-partner-who-hates-games.html">Can You Buy Conversation Cards for a Partner Who Hates Games?</a><span>No rules, no scores. Pull one card while dinner’s in the oven, skip any you like, and stop whenever you want.</span></li>
+      <li><a href="questions-for-queer-couples-before-moving-in.html">5 Questions Queer Couples Can Ask Before Moving In Together</a><span>Talk through an ordinary Tuesday before you sign a lease: evenings, money, guests, space, and the habits you want to keep.</span></li>
+      <li><a href="queer-couples-card-game.html">A Card Game for Queer Couples: What to Look For and How to Play</a><span>What makes a good card game for queer couples, three questions to try tonight, and how to play.</span></li>
+      <li><a href="thanksgiving-questions-for-couples.html">Questions to Ask Your Partner This Thanksgiving</a><span>Six questions for the week of Thanksgiving, to tell each other what you’re grateful for out loud.</span></li>
+      <li><a href="why-more-conversations-matter.html">Why More Conversations Matter in Our Relationships</a><span>Even after years together, there's still so much we can learn about each other.</span></li>
+    </ul>
+  </section>
+  <section class="cat" id="gifts">
+    <h2 class="cat-title">Weddings &amp; Gifts</h2>
+    <p class="muted cat-sub">Gift ideas, wedding planning, and ways to celebrate each other.</p>
+    <ul class="post-list">
+    <!-- NEW POST in Weddings & Gifts: copy a line below, put it at the TOP of this section, and change the link, title and summary -->
+      <li><a href="gifts.html">Gifts for Queer Couples: All Our Gift Guides</a><span>Valentine’s Day, weddings, anniversaries, date nights and more, all in one place.</span></li>
+      <li><a href="wedding-engagement-gifts-for-queer-couples.html">Wedding and Engagement Gifts for Queer Couples</a><span>Ideas that fit any couple, plus what to skip, like “Mr. & Mrs.” items.</span></li>
+      <li><a href="questions-before-getting-engaged.html">Questions to Ask Before Getting Engaged: A Guide for Queer Couples</a><span>Money, family, kids, names, and who proposes: what queer couples can talk through before getting engaged.</span></li>
+      <li><a href="how-to-write-wedding-vows-queer-wedding.html">How to Write Wedding Vows for a Same-Sex or Queer Wedding</a><span>A simple, step-by-step way to write personal vows for a same-sex or queer wedding.</span></li>
+      <li><a href="valentines-day-gifts-for-queer-couples.html">Valentine’s Day Gifts for Queer Couples: 10 Ideas That Feel Personal</a><span>Ten thoughtful gift ideas for your girlfriend, boyfriend, or partner, plus a few that only make sense for queer couples.</span></li>
+      <li><a href="valentines-day-date-ideas-lgbtq-couples.html">Valentine’s Day Date Ideas for LGBTQ+ Couples</a><span>Nights in, nights out, queer events, and low-budget ideas that still feel special.</span></li>
+      <li><a href="anniversary-gifts-for-queer-couples.html">Thoughtful Anniversary Gifts for Queer Couples Who’d Rather Do Something Together</a><span>Go back to a place that meant something, give a photo with the story on the back, or give a date night they can open.</span></li>
+      <li><a href="date-night-gift-basket-for-your-partner.html">How to Make a Date Night Gift Basket for Your Partner</a><span>One thing to eat, one thing to do, and an invitation they can say yes to.</span></li>
+      <li><a href="date-night-gift-for-queer-couples.html">A Date Night Gift for Queer Couples Who Already Have Everything</a><span>A gift they can open after dinner and use that same night.</span></li>
+      <li><a href="conversation-cards-gift-for-new-couples.html">Are Conversation Cards a Good Gift for a New Couple?</a><span>Buying a gift for someone you just started dating? How to tell if conversation cards feel right.</span></li>
+      <li><a href="holiday-card-messages-for-queer-couples.html">What to Write in a Holiday Card for a Queer Couple</a><span>Messages for a couple’s first holiday together, your chosen family, or your own partner.</span></li>
+    </ul>
+  </section>
+  <section class="cat" id="queer-life">
+    <h2 class="cat-title">Queer Life</h2>
+    <p class="muted cat-sub">Family, coming out, privacy, and the holidays, as a couple.</p>
+    <ul class="post-list">
+    <!-- NEW POST in Queer Life: copy a line below, put it at the TOP of this section, and change the link, title and summary -->
+      <li><a href="coming-out-to-family-together.html">Coming Out to Family Together: What to Talk About First</a><span>Questions queer couples can talk through before telling family, so you face it as a team.</span></li>
+      <li><a href="valentines-day-private-queer-relationship.html">How to Celebrate Valentine’s Day When Your Relationship Is Private</a><span>One of you wants to post the photo. The other wants to keep it between you. Talk it through before February 14.</span></li>
+      <li><a href="holidays-with-your-partners-family.html">What to Talk About Before Spending the Holidays With Your Partner’s Family</a><span>Four questions to ask each other while you’re still at home.</span></li>
+      <li><a href="who-to-spend-the-holidays-with.html">How Do We Decide Who We Want to Spend the Holidays With?</a><span>Before you say yes to whoever asks first, ask each other who you actually want to see.</span></li>
+      <li><a href="our-story.html">Our story: why we created conversation cards with queer couples in mind</a><span>Every relationship has its own story. Here's why we made a deck that makes room for queer experiences in everyday conversations about love.</span></li>
+    </ul>
+  </section>
+  <section class="cat" id="research">
+    <h2 class="cat-title">Research &amp; Insights</h2>
+    <p class="muted cat-sub">What the numbers say about queer couples in the U.S.</p>
+    <ul class="post-list">
+    <!-- NEW POST in Research & Insights: copy a line below, put it at the TOP of this section, and change the link, title and summary -->
+      <li><a href="how-many-lgbtq-adults-us.html">How Many LGBTQ+ Adults Are in the U.S.? The Latest Numbers</a><span>About 9% of U.S. adults identify as LGBTQ+, more than double the share in 2012.</span></li>
+      <li><a href="how-many-same-sex-couples-us.html">How Many Same-Sex Couples Live in the U.S.? The 2024 Numbers</a><span>About 1.4 million U.S. households were headed by a same-sex couple in 2024, nearly double 2005.</span></li>
+      <li><a href="how-many-women-married-to-women-us.html">How Many Women Are Married to Women in the U.S.? What the Numbers Show</a><span>About 450,000 U.S. households were headed by two married women in 2024, up 48% in five years.</span></li>
+      <li><a href="how-many-men-married-to-men-us.html">How Many Men Are Married to Men in the U.S.? What the Numbers Show</a><span>About 386,000 U.S. households were headed by two married men in 2024, up 46% in five years.</span></li>
+    </ul>
+  </section>
 </main>
 
 <footer>
