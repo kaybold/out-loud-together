@@ -1,0 +1,31 @@
+title: Out Loud Together
+url: https://outloudtogether.com
+author: Out Loud Together
+collections:
+  articles:
+    output: true
+    # Keep the public address independent of the editorial section.
+    permalink: /:name.html
+
+defaults:
+  - scope:
+      path: ""
+      type: articles
+    values:
+      layout: article
+      stylesheet: article
+      comments: true
+      order: 0
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - templates
+  - scripts
+  - ai_studio_code.txt
+  - outloud_video.MOV
+  - assets/video/unboxing.mp4
+  - outloud_box.png
+  - IMG_3448.jpg

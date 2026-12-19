@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 144" fill="none" stroke="#74418a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
+  <defs>
+    <filter id="marker" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence baseFrequency=".078" numOctaves="2" result="grain" seed="25"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3"/>
+    </filter>
+  </defs>
+  <g filter="url(#marker)">
+    <path opacity=".48" d="M24 129q73-3 136 0t173-2M39 134l63-3m89 3 100-2"/>
+    <!-- Camera and its loose wrist strap -->
+    <g transform="rotate(-4 108 88)">
+      <path d="M51 55l27 1 7-12 36 1 6 11 27 1q9 1 8 10l-2 47q0 8-9 8l-101-2q-8 0-7-9l1-48q1-9 7-8ZM53 54v-6h15v7M93 51h18"/>
+      <path d="M44 78h33m49 0 35 1M43 101l35 1m49 0 33-1M136 64h15l-1 8h-15zM52 66q4-7 8-1t-6 5q-4-2-2-5"/>
+      <path d="M104 63c-35-3-40 50-4 52 35 3 38-50 2-52M103 71c-24-2-26 35-2 36s25-35 0-36M90 87q0-7 8-9m-6 15 1 1"/>
+      <path d="M43 80C12 74 7 125 27 117c13-5-9-28 16-31"/>
+    </g>
+    <path d="M128 30l1-16m13 19 11-15m-1 22 15-6"/>
+    <!-- A photo for the fridge -->
+    <g transform="rotate(7 238 69)">
+      <path d="M182 12l110 1-3 111-109 1zM192 23l88-1-1 78-89-1z"/>
+      <path d="M218 45c-24-1-25 35-2 37 24 2 26-36 1-37M199 63q-8-4-2-10-3-10 5-10 0-9 10-7 7-7 13 1 10-3 11 6 6 2 2 12l-12-7q-3 8-15 6l3-6-14 12"/>
+      <path d="M208 64q3-5 6 0m7-1q3-5 6 0m-13 7q5 7 11-1M193 98q3-14 21-16l4 8 5-8q10 0 17 15"/>
+      <path d="M253 43c-21 4-20 37 2 37s23-41-4-37M238 52q0-18 20-15 16 2 16 22l3 27-14-4m-17-39q6 14 26 13"/>
+      <path d="M244 60q2-5 6-1m9-1q3-4 6 0m-17 9q6 7 12-1M236 91q6-13 15-11l5 6 3-6q15 0 19 17m-49-5 3 7m32-5v5"/>
+      <path stroke="#bf5140" stroke-width="3" d="M235 119c-21-12-6-19 0-11 8-10 18 0 0 11Z"/>
+    </g>
+    <path d="M304 54q9-3 10-14 1 12 10 14-9 1-10 13-2-12-10-13Zm21 27 7-1m-4-4 1 9"/>
+  </g>
+</svg>

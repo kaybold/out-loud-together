@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 144" fill="none" stroke="#74418a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
+  <defs>
+    <filter id="marker" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence baseFrequency=".078" numOctaves="2" result="grain" seed="9"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3"/>
+    </filter>
+  </defs>
+  <g filter="url(#marker)">
+    <path opacity=".48" d="M19 130q75-3 138-1t181-1M44 134l74-2m58 2 119-1"/>
+    <!-- The last things to unpack -->
+    <path d="M81 75l4 46 109 6 35-15-1-53M194 126l-1-56-115-4 21-12 14 1m78 15 37-11-19-1"/>
+    <path d="M79 66 57 86l115 6 21-22 18 12 32-11-15-12M132 98v26m11-25 1 25m-53-16 1 9 10 1m85-34v9m-4-6 4-5 4 6"/>
+    <path d="M122 67l-7-29 25-6 8 36m-23-25 12-3m-11 7 12-3m13 24 2-45 16 1-1 45m-14-38 14 1m-15 27 13 1m3 9 14-33 15 7-12 26m-3-24 12 5"/>
+    <path stroke="#bf5140" stroke-width="3" d="M162 116c-21-13-5-23 0-12 7-11 20-2 0 12Z"/>
+    <!-- Plant -->
+    <path d="M31 85l45 1-2 10-42-1zM35 96l5 29 27-1 4-28M54 84q-2-28 18-49m-16 31Q52 51 40 45m12 31-13-5m17-9 18-6"/>
+    <path d="M70 39Q65 15 92 10q-2 27-22 29ZM46 48Q19 49 20 25q28 1 26 23ZM69 58q5-22 30-16-11 22-30 16ZM41 73Q21 82 14 61q22-3 27 12Z"/>
+    <!-- The cat has already picked a corner -->
+    <path d="M242 123q-13-22 16-44-11-6-8-21l2-17 15 12q9-4 18-1l14-13 1 25q1 13-13 18 13 21 4 43l-49-2Z"/>
+    <path d="M261 66q4-6 8-1m12-1q4-6 8 0m-17 6 5 1-3 2-2-3m2 3q-3 6-8 1m8-1q3 7 8 0m-26-3-14-2m14 6-17 3m55-8 15-4m-15 9 14 2M262 82q10 7 24 0m-25 20-1 14q-8 2-5 7m23-21 2 15q6 1 5 7m-15-13-1 12"/>
+    <path d="M296 109q15 5 18-11c4-20 28-6 13 0-8 4-2 25-35 24m-44-26 6 2m-9 4 7 2"/>
+    <path d="M246 34l-10-5 15-3-10-6m22 11 4-6 3 7"/>
+  </g>
+</svg>
