@@ -1,0 +1,16 @@
+# Keep the raw footage and retired standalone player clip local.
+/assets/video/unboxing.mp4
+/outloud_video.MOV
+
+# Local Jekyll builds and dependencies
+/_site/
+/.bundle/
+/vendor/
+/.jekyll-cache/
+/.jekyll-metadata
+/.sass-cache/
+
+# Raw photos and working brief stay local.
+/outloud_box.png
+/IMG_3448.jpg
+/ai_studio_code.txt

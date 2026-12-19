@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 144" fill="none" stroke="#74418a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
+  <!-- A purple marker family in the margin of the homework. -->
+  <defs>
+    <filter id="marker" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence baseFrequency=".078" numOctaves="2" result="grain" seed="17"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3"/>
+    </filter>
+  </defs>
+  <g filter="url(#marker)">
+    <path opacity=".48" d="M20 130q68 2 110-2t84 1 127-5M31 134l94-3m62 2 137-3"/>
+    <!-- Dad -->
+    <path d="M81 19C51 9 44 52 72 55c26 4 36-33 4-36M58 29l3-16 6 9 5-13 5 10 9-10 2 10 9-2-2 12"/>
+    <path stroke-width="3.6" d="M67 32v2m15-2v2"/>
+    <path d="M66 42q8 11 17-1M73 56l-1 42-15 28-7-1M72 98l19 27h9M38 55l34 15 45 15M39 55l-1-8m-1 8-6-6m6 7-9-1M54 25q-11 6-1 11"/>
+    <!-- Child -->
+    <path d="M141 58c-20-13-33 23-6 24s19-31 0-26M119 64q-15-12-16 7l14-2m34-6q12-14 15 6l-14-1"/>
+    <path d="M130 65v2m11-2v2m-12 6q5 6 12 0M136 83l-14 26 30-1-16-25-19 2-4-4m22 4 25 2 3-4m-32 27-4 15-5-1m21-15 3 16 6 1"/>
+    <!-- Papa -->
+    <path d="M209 32c-23-2-29 34-1 34 29-1 24-38-1-34M191 39c-9-5 1-13 6-10-2-7 9-9 12-3 6-8 14-3 13 3 10-1 11 9 4 11"/>
+    <path d="M202 43q-7-4-7 3t8 2l1-5 6 1c-1 11 11 6 11 1s-10-7-11-1m-8 11q6 9 15-1M209 66l4 35-13 24-8-1m21-23 15 23 7-1m-73-35 48-13 38 17 8-5m-8 5 6 2"/>
+    <!-- Dog -->
+    <path d="M282 100q16-4 34 0 6 8 0 17l-28-2-7-8m11 9-4 10-4-1m27-8 3 9 5-1m-4-24q20-12 11-21-3-3-5 1m-40 26-13 1q-7-1-8-7l9-1 2-11 11 8q6-3 8 1l-4 10-7-12m-5 6v1"/>
+    <path stroke="#bf5140" stroke-width="3" d="M146 36C126 19 142 8 148 21 157 6 171 19 146 36Z"/>
+  </g>
+</svg>

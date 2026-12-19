@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+
+# On macOS the system Ruby may be too old for current Bundler.
+if ! ruby -e 'exit(Gem::Version.new(RUBY_VERSION) >= Gem::Version.new("3.2"))' 2>/dev/null; then
+  for bin in /opt/homebrew/opt/ruby/bin /usr/local/opt/ruby/bin /opt/homebrew/Library/Homebrew/vendor/portable-ruby/current/bin; do
+    if [ -x "$bin/bundle" ]; then
+      export PATH="$bin:$PATH"
+      break
+    fi
+  done
+fi
+
+export BUNDLE_PATH="$PWD/vendor/bundle"
+export BUNDLE_USER_HOME="$PWD/.bundle"
+bundle check >/dev/null 2>&1 || bundle install
+exec bundle exec jekyll build --safe "$@"
