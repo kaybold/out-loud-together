@@ -43,4 +43,4 @@ For GitHub Pages with a branch source, publish the repository root with Jekyll e
 
 The interactive box uses `assets/images/box.png` for the cover. The front edge, printed guide and open tray are frames from the original footage (`box-edge.jpg`, `lid-guide.jpg` and `box-tray.jpg`). Native HTML details opens the box. CSS animates the lid and JavaScript adds the tilt. Keep the original PNG and MOV out of the published site.
 
-The silent homepage clip `assets/video/fan.mp4` loops while at least half the video is visible. It pauses offscreen or when the tab is hidden. Reduced motion and data saver disable automatic playback. The still frame is `fan.jpg`. The previous standalone unboxing video is excluded from the build.
+The silent homepage clip `assets/video/fan.mp4` loops while at least half the video is visible. It pauses offscreen or when the tab is hidden. With reduced motion, data saver or blocked autoplay, visitors see the still frame (`fan.jpg`) and a Play video button. Manual playback runs once and can be paused or replayed. The previous standalone unboxing video is excluded from the build.
