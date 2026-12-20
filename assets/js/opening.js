@@ -1,15 +1,42 @@
 const hands = document.querySelector('.hands');
+const openingControl = document.querySelector('.opening-control');
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 
 let openingVisible = false;
+let autoplayBlocked = false;
+
+function updateOpeningControl() {
+  openingControl.classList.toggle('playing', !hands.paused);
+  openingControl.textContent = hands.paused ? 'Play video' : 'Pause video';
+}
+
+function playOpening() {
+  hands.play().catch(error => {
+    // Scrolling away can interrupt an in-flight play request.
+    if (error.name === 'AbortError') return;
+    autoplayBlocked = true;
+    syncOpening();
+  });
+}
 
 function syncOpening() {
-  if (!openingVisible || document.hidden || !motion.matches || navigator.connection?.saveData) {
+  const auto = motion.matches && !navigator.connection?.saveData && !autoplayBlocked;
+  const leavingAutoplay = hands.loop && !auto;
+  openingControl.hidden = auto;
+  hands.loop = auto;
+  if (!openingVisible || document.hidden || leavingAutoplay) {
     hands.pause();
-  } else {
-    hands.play().catch(() => {}); // Leave the poster visible if autoplay is blocked.
+  } else if (auto) {
+    playOpening();
   }
 }
+
+openingControl.addEventListener('click', () => {
+  if (hands.paused) playOpening();
+  else hands.pause();
+});
+hands.addEventListener('play', updateOpeningControl);
+hands.addEventListener('pause', updateOpeningControl);
 
 const openingObserver = new IntersectionObserver(([entry]) => {
   openingVisible = entry.intersectionRatio >= .5;
