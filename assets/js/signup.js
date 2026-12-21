@@ -31,7 +31,7 @@ form.addEventListener('submit',e=>{
   const finish=()=>{done=true;delete window[cb];s.remove();};
   window[cb]=data=>{
     finish();
-    if(data&&data.result==='success'){form.reset();msg.textContent='You\u2019re on the list. Check your inbox to confirm your email.';}
+    if(data&&data.result==='success'){form.reset();msg.textContent='You\u2019re on the list! Stay tuned for our launch on Amazon.';}
     else{
       const t=String((data&&data.msg)||'').replace(/<[^>]*>/g,'').replace(/^\d+\s*-\s*/,'');
       msg.textContent=/already subscribed/i.test(t)?'You\u2019re already on the list. Thank you!':(t||'We couldn\u2019t add your email. Check the address and try again.');
