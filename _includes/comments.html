@@ -1,7 +1,7 @@
 <section class="comments" id="comments">
   <div class="readers">
     {% if page.reader_comments %}
-      <h3>Comments</h3>
+      <h2>Comments</h2>
       {% for comment in page.reader_comments %}
         <div class="c">
           <p class="c-name">{{ comment.name | escape }} <span class="c-date">&middot; {{ comment.date | escape }}</span></p>
@@ -10,18 +10,20 @@
       {% endfor %}
     {% endif %}
   </div>
-  <h3>Share your thoughts</h3>
+  <h2>Share your thoughts</h2>
   <p class="note">Your comment goes to our team. We may share some here, with your first name only.</p>
-  <p class="thanks">Thank you. We read every comment.</p>
   <form action="https://formspree.io/f/xkjrapwk" method="POST">
     <input type="hidden" name="_subject" value="New comment: {{ page.title | escape }}">
     <input type="hidden" name="Post" value="{{ site.url }}{{ page.url }}">
     <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-    <label for="c-name">First name</label>
-    <input type="text" id="c-name" name="Name" required maxlength="60">
-    <label for="c-text">Comment</label>
-    <textarea id="c-text" name="Comment" required maxlength="2000"></textarea>
+    <label for="c-name">First name (required)</label>
+    <input type="text" id="c-name" name="Name" autocomplete="given-name" required maxlength="60" aria-describedby="name-error">
+    <p id="name-error" class="field-error" role="alert"></p>
+    <label for="c-text">Comment (required, up to 2,000 characters)</label>
+    <textarea id="c-text" name="Comment" required maxlength="2000" aria-describedby="comment-error"></textarea>
+    <p id="comment-error" class="field-error"></p>
     <button class="btn" type="submit">Send comment</button>
   </form>
+  <p id="comment-status" role="status" tabindex="-1"></p>
 </section>
-<script defer src="assets/js/comments.js"></script>
+<script defer src="assets/js/comments.js?v={{ site.time | date: '%s' }}"></script>

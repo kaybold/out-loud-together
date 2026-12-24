@@ -24,15 +24,16 @@
   {% assign build_version = site.time | date: "%s" %}
   <link rel="stylesheet" href="assets/css/site.css?v={{ build_version }}">
   <link rel="stylesheet" href="assets/css/{{ page.stylesheet }}.css?v={{ build_version }}">
-  <script defer src="assets/js/menu.js"></script>
+  <script defer src="assets/js/menu.js?v={{ build_version }}"></script>
 </head>
 <body{% if page.home %} id="top"{% endif %}>
+  <a class="skip-link" href="#main">Skip to main content</a>
   {% include navigation.html %}
   {{ content }}
   {% include footer.html %}
   {% if page.home %}
   <script src="assets/js/opening.js?v={{ build_version }}"></script>
-  <script src="assets/js/stories.js"></script>
+  <script src="assets/js/stories.js?v={{ build_version }}"></script>
   <script src="assets/js/unboxing.js"></script>
   <script src="assets/js/deck.js?v={{ build_version }}"></script>
   <script src="assets/js/signup.js?v={{ build_version }}"></script>

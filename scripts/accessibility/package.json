@@ -1,0 +1,9 @@
+{
+  "name": "out-loud-accessibility",
+  "private": true,
+  "scripts": { "test": "node check.cjs" },
+  "devDependencies": {
+    "axe-core": "4.11.1",
+    "playwright": "1.62.1"
+  }
+}

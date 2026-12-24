@@ -10,6 +10,27 @@ The script uses Ruby 3.2 or newer with Bundler. It installs missing gems under `
 
 Edit the source files below. Jekyll replaces the contents of `_site/` on each build.
 
+## Accessibility checks
+
+Use [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/) as the design and testing target. The optional tests use Node 20 or newer. Run these commands from the project root.
+
+```sh
+./scripts/build
+cd scripts/accessibility
+npm ci
+npx playwright install chromium
+npm test
+```
+
+The tests scan the generated HTML with axe-core at 320 and 1280 CSS pixels, check for horizontal overflow, and exercise keyboard navigation and form feedback. They block external requests, including web fonts, and simulate Mailchimp and Formspree responses. Ordinary previews still submit to live services.
+
+Before publishing, also check the following by hand. Automated tests alone cannot establish conformance.
+
+- Navigate with Tab, Shift+Tab, Enter, Space and Escape. Check that focus stays visible and returns to the signup link after closing the dialog.
+- With VoiceOver or NVDA, follow headings and table headers, draw cards, search the blog and check form errors and status announcements. Use a test audience or sandbox for completed submissions.
+- Check 200% text size and 400% browser zoom, including the dialog, card questions, tables and menu. Check contrast over images and the playing video with the production fonts loaded.
+- Check reduced motion and high contrast settings. Pause the video and scroll away and back. It should stay paused.
+
 ## Where to edit
 
 | Change | Source |
@@ -43,4 +64,4 @@ For GitHub Pages with a branch source, publish the repository root with Jekyll e
 
 The interactive box uses `assets/images/box.png` for the cover. The front edge, printed guide and open tray are frames from the original footage (`box-edge.jpg`, `lid-guide.jpg` and `box-tray.jpg`). Native HTML details opens the box. CSS animates the lid and JavaScript adds the tilt. Keep the original PNG and MOV out of the published site.
 
-The silent homepage clip `assets/video/fan.mp4` loops while at least half the video is visible. It pauses offscreen or when the tab is hidden. With reduced motion, data saver or blocked autoplay, visitors see the still frame (`fan.jpg`) and a Play video button. Manual playback runs once and can be paused or replayed. The previous standalone unboxing video is excluded from the build.
+The silent homepage clip `assets/video/fan.mp4` loops while at least half the video is visible. A play or pause button remains available throughout, and pausing turns off autoplay for that page view. It pauses offscreen or when the tab is hidden. With reduced motion, data saver or blocked autoplay, visitors see the still frame (`fan.jpg`) and a Play video button. Manual playback runs once and can be paused or replayed. The previous standalone unboxing video is excluded from the build.
