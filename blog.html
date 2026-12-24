@@ -5,7 +5,7 @@ title: "Blog: Questions and Date Ideas for Queer Couples"
 og_title: "Blog | Out Loud Together"
 description: "Questions, date night ideas and gift ideas for queer couples, from the makers of Out Loud Together."
 ---
-<main class="archive">
+<main id="main" tabindex="-1" class="archive">
   <header class="journal wrap">
     <div class="masthead">
       <p class="eyebrow">Journal</p>
@@ -15,9 +15,9 @@ description: "Questions, date night ideas and gift ideas for queer couples, from
     <aside class="feature" aria-label="Featured story">
       <img class="sketch" src="assets/images/family-sketch.svg" alt="" width="360" height="144">
       <p class="eyebrow">Featured story</p>
-      <h2><a href="family-tree-homework.html">Her family tree has room for one dad. She has two.</a></h2>
+      <h2 id="feature-title"><a href="family-tree-homework.html">Her family tree has room for one dad. She has two.</a></h2>
       <p>It’s Wednesday night when you find the family tree worksheet folded into quarters at the bottom of your daughter’s backpack. It’s due tomorrow.</p>
-      <a class="read-story" href="family-tree-homework.html">Read the story →</a>
+      <a class="read-story" id="read-story" aria-labelledby="read-story feature-title" href="family-tree-homework.html">Read the story <span aria-hidden="true">→</span></a>
     </aside>
   </header>
 
@@ -51,7 +51,7 @@ description: "Questions, date night ideas and gift ideas for queer couples, from
         </svg>
         <span>Find a story</span>
       </label>
-      <input id="filter" type="search" placeholder="Find a story" autocomplete="off">
+      <input id="filter" type="search" autocomplete="off">
       <button type="button" hidden>Clear</button>
     </search>
   </div>
@@ -60,13 +60,13 @@ description: "Questions, date night ideas and gift ideas for queer couples, from
   {% for section in site.data.sections %}
     {% assign folder = "_articles/" | append: section.id | append: "/" %}
     {% assign stories = site.articles | where_exp: "story", "story.path contains folder" | sort: "order" %}
-    <section class="cat wrap" id="{{ section.id }}">
+    <section class="cat wrap" id="{{ section.id }}" tabindex="-1">
       <div class="cat-heading">
         <span class="number" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
         <h2>{{ section.title | escape }}</h2>
         <p>{{ section.intro | escape }}</p>
       </div>
-      <ul class="post-list">
+      <ul class="post-list" role="list">
         {% for story in stories %}
           <li>
             <a href="{{ story.url | remove_first: '/' }}">{{ story.archive_title | default: story.title | escape }}</a>

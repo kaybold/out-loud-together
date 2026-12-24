@@ -1,10 +1,10 @@
 <div class="cta">
   {% if page.cta == "draw" %}
-    <h3>Try a free conversation card</h3>
+    <h2>Try a free conversation card</h2>
     <p>Draw a real question from the Out Loud Together deck.</p>
     <a class="btn" href="index.html#draw">Draw a card</a>
   {% else %}
-    <h3>Out Loud Together is coming soon</h3>
+    <h2>Out Loud Together is coming soon</h2>
     <p>{{ page.cta_text | default: "108 conversation cards for queer couples, $29.99 at launch. We'll email you when it's available on Amazon." | escape }}</p>
     <a class="btn" href="index.html#notify">{{ page.cta_button | default: "Get an email when it's on Amazon" | escape }}</a>
     {% if page.show_draw_link %}

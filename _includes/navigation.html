@@ -10,15 +10,17 @@
     <a class="brand" href="{{ home }}" aria-label="Out Loud Together home">
       <img class="logo" src="assets/images/logo.png" alt="Out Loud Together">
     </a>
+    <!-- AT LAUNCH: update both placements of this link. -->
+    {% capture notify %}<a class="btn" href="{{ prefix }}#notify">Get notified</a>{% endcapture %}
+    <div class="mobile-notify">{{ notify }}</div>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navigation"><span></span><span></span><span></span></button>
     <div class="navlinks" id="navigation">
-      <a class="plain" href="{{ home }}">Home</a>
+      <a class="plain" href="{{ home }}"{% if page.home %} aria-current="page"{% endif %}>Home</a>
       <a class="plain" href="{{ prefix }}#draw">Draw a card</a>
       {% if page.home %}<a class="plain" href="#themes">Themes</a>{% endif %}
       <a class="plain" href="{{ prefix }}#faq">FAQ</a>
-      <a class="plain" href="blog.html">Blog</a>
-      <!-- AT LAUNCH: point this to your Amazon listing and change the text to "Get the deck" -->
-      <a class="btn" href="{{ prefix }}#notify">Get notified</a>
+      <a class="plain" href="blog.html"{% if page.stylesheet == "blog" %} aria-current="page"{% endif %}>Blog</a>
+      {{ notify }}
     </div>
-    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navigation"><span></span><span></span><span></span></button>
   </div>
 </nav>

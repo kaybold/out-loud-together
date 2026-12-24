@@ -14,3 +14,9 @@
 /outloud_box.png
 /IMG_3448.jpg
 /ai_studio_code.txt
+
+# Local browser checks
+/scripts/accessibility/node_modules/
+
+.DS_Store
+_exports/.DS_Store

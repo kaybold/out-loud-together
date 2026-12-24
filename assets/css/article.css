@@ -23,25 +23,25 @@ article table {
   font-size: clamp(.875rem, 4vw, 1rem);
 }
 article th, article td { padding: 10px 0; text-align: left; border-bottom: 1px solid var(--border-warm); }
-article th { border-bottom: 2px solid var(--bg-plum-card); }
-article th + th, article td + td { text-align: right; padding-left: clamp(8px, 2vw, 18px); }
-article td + td { white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+article tbody th { font-weight: 500; }
+article thead th { border-bottom: 2px solid var(--bg-plum-card); }
+article th + th, article td { text-align: right; padding-left: clamp(8px, 2vw, 18px); }
+article td { font-variant-numeric: tabular-nums lining-nums; }
 article .source, article .detail { font: 400 .92rem/1.6 var(--font-sans); color: var(--ink-secondary); }
 .cta { background: var(--bg-sand); padding: 36px 20px; text-align: center; margin-top: 48px; }
-article h3 { margin-bottom: 12px; }
+.comments h2, .cta h2 { margin: 0 0 12px; font-size: 2rem; }
 .comments { margin-top: 52px; padding-top: 36px; border-top: 1px solid var(--border-warm); }
 .comments label { display: block; font-size: .9rem; font-weight: 600; margin: 16px 0 6px; }
 .comments input[type=text], .comments textarea {
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid #958691;
+  border: 1px solid #796976;
   border-radius: 6px;
   background: transparent;
 }
 .comments textarea { min-height: 130px; resize: vertical; }
 .comments .btn { margin-top: 16px; }
-.comments .thanks { display: none; background: var(--bg-sand); padding: 18px 20px; }
-.comments.sent .thanks { display: block; }
+#comment-status:not(:empty) { background: var(--bg-sand); padding: 18px 20px; margin-top: 16px; }
 .readers cite { display: block; margin-top: 6px; }
 .readers .c { margin-bottom: 24px; border-bottom: 1px solid var(--border-warm); }
 .c-name { font-weight: 600; margin-bottom: 4px; }

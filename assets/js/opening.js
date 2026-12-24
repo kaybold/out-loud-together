@@ -3,7 +3,7 @@ const openingControl = document.querySelector('.opening-control');
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 
 let openingVisible = false;
-let autoplayBlocked = false;
+let manualPlayback = false;
 
 function updateOpeningControl() {
   openingControl.classList.toggle('playing', !hands.paused);
@@ -14,15 +14,15 @@ function playOpening() {
   hands.play().catch(error => {
     // Scrolling away can interrupt an in-flight play request.
     if (error.name === 'AbortError') return;
-    autoplayBlocked = true;
-    syncOpening();
+    manualPlayback = true;
+    hands.loop = false;
+    updateOpeningControl();
   });
 }
 
 function syncOpening() {
-  const auto = motion.matches && !navigator.connection?.saveData && !autoplayBlocked;
+  const auto = motion.matches && !navigator.connection?.saveData && !manualPlayback;
   const leavingAutoplay = hands.loop && !auto;
-  openingControl.hidden = auto;
   hands.loop = auto;
   if (!openingVisible || document.hidden || leavingAutoplay) {
     hands.pause();
@@ -31,7 +31,11 @@ function syncOpening() {
   }
 }
 
+// A deliberate pause must survive scrolling away and switching tabs.
+openingControl.hidden = false;
 openingControl.addEventListener('click', () => {
+  manualPlayback = true;
+  hands.loop = false;
   if (hands.paused) playOpening();
   else hands.pause();
 });

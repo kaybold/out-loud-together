@@ -47,6 +47,7 @@ body {
   font: 400 1.03rem/1.68 var(--font-sans);
   font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
 }
 h1, h2, h3 {
   font: 400 2rem/1.08 var(--font-serif);
@@ -57,6 +58,26 @@ a { color: inherit; text-underline-offset: .22em; }
 button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 4px; }
+main:focus, section[tabindex]:focus { outline-offset: -4px; }
+.skip-link {
+  position: absolute;
+  z-index: 3;
+  top: 10px;
+  left: 10px;
+  padding: .7em 1em;
+  color: var(--ink-on-dark);
+  background: var(--bg-plum-deep);
+  outline-color: var(--gold-soft);
+}
+.skip-link:not(:focus), .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 [hidden] { display: none !important; }
 .wrap { width: min(88%, 1160px); margin-inline: auto; }
 .narrow { width: min(88%, 690px); margin-inline: auto; }
@@ -72,6 +93,8 @@ button { cursor: pointer; }
   justify-content: center;
   align-items: center;
   gap: .8em;
+  max-width: 100%;
+  text-align: center;
   background: var(--bg-plum-card);
   color: var(--ink-on-dark);
   border: none;
@@ -91,9 +114,10 @@ button { cursor: pointer; }
 .logo { width: 196px; margin-left: -16px; display: block; }
 .navlinks, footer .links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px clamp(20px, 3vw, 44px); }
 .navlinks { font-size: .9rem; font-weight: 500; }
-.navlinks .btn { font-size: .875rem; padding: .9em 1.5em; }
+.site-nav .btn { font-size: .875rem; padding: .9em 1.5em; }
 .plain, footer a { text-decoration: none; }
 .plain:hover, footer a:hover { text-decoration: underline; text-decoration-color: var(--gold-muted); }
+.mobile-notify { display: none; }
 .menu-toggle { display: none; padding: 10px; border: 0; background: none; }
 .menu-toggle span { display: block; width: 24px; height: 2px; background: currentColor; margin: 5px 0; }
 footer { padding-block: 32px; font-size: .85rem; color: var(--ink-secondary); border-top: 1px solid var(--border-warm); }
@@ -103,34 +127,40 @@ footer .wrap { flex-wrap: wrap; gap: 16px; }
   .site-nav .wrap { flex-wrap: wrap; padding-block: 8px; }
   .logo { width: 154px; margin-left: -13px; }
   .navlinks { gap: 12px 18px; }
-  .navlinks .btn { padding: .8em 1.2em; font-size: .8rem; }
-  .collapsible .navlinks { margin-left: auto; }
+  .site-nav .btn { padding: .8em 1.2em; font-size: .8rem; }
+  .collapsible .mobile-notify { display: block; margin-left: auto; }
+  .collapsible .navlinks, .collapsible .navlinks .btn { display: none; }
   .collapsible .menu-toggle { display: block; margin: 0 -8px 0 8px; }
-  .collapsible .plain { display: none; }
   .open .navlinks {
-    position: absolute;
-    top: 100%;
-    inset-inline: 0;
+    display: flex;
+    width: 100%;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    background: var(--bg-cream);
-    padding: 0 6% 24px;
-    box-shadow: 0 20px 32px -20px #22132955;
+    margin-top: 8px;
   }
   .open .plain { display: block; padding: 12px 0; border-top: 1px solid var(--border-warm); }
-  .open .btn { margin-top: 12px; }
   .open .menu-toggle span:first-child { transform: translateY(7px) rotate(45deg); }
   .open .menu-toggle span:nth-child(2) { opacity: 0; }
   .open .menu-toggle span:last-child { transform: translateY(-7px) rotate(-45deg); }
 }
 @media (max-width: 360px) {
   .logo { width: 132px; }
-  .navlinks .btn { padding-inline: .8em; }
+  .site-nav .btn { padding-inline: .8em; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .btn { transition: background .25s; }
 }
 
+@media (forced-colors: active) {
+  .btn { border: 1px solid; }
+  .menu-toggle span { background: ButtonText; }
+  :focus-visible { outline-color: Highlight !important; }
+}
 .sketch { display: block; width: min(100%, 360px); height: auto; margin: 30px auto; }
+
+.field-error { color: #8b2135; font-weight: 600; }
+.field-error:empty { margin: 0; }
+input[aria-invalid="true"], textarea[aria-invalid="true"] { outline: 2px solid #8b2135; }
+[aria-invalid="true"]:focus-visible { outline: 3px solid var(--focus-ring); }

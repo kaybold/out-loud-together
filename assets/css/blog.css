@@ -99,7 +99,8 @@ body {
 }
 .cats a:hover, .cats a:focus-visible, .cats [aria-current] { text-decoration-color: var(--gold-muted); }
 search {
-  width: min(100%, 16rem);
+  width: min(100%, 21rem);
+  flex-wrap: wrap;
   gap: .65rem;
   border-bottom: 1px solid var(--gold-muted);
 }
@@ -110,10 +111,9 @@ search:focus-within {
 @media (forced-colors: none) {
   search input:focus-visible { outline: none; }
 }
-search label { display: flex; color: var(--ink-secondary); }
-search label span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+search label { display: flex; gap: .5rem; align-items: center; color: var(--ink-secondary); }
 search input {
-  flex: 1;
+  flex: 1 1 6rem;
   min-width: 0;
   padding-block: .6rem;
   border: 0;
@@ -195,6 +195,7 @@ search button { background: none; border: 0; padding-block: .6rem; text-decorati
   text-align: center;
   padding-block: clamp(4rem, 7vw, 7rem);
 }
+.interlude :focus-visible { outline-color: var(--gold-soft); }
 .interlude .eyebrow, .interlude a { color: var(--gold-soft); }
 .interlude blockquote {
   margin: 1.5rem auto 2rem;
@@ -239,8 +240,9 @@ search button { background: none; border: 0; padding-block: .6rem; text-decorati
   .picks article + article { border-top: 1px solid var(--border-warm); }
   .picks h2 { font-size: 1.35rem; }
   .picks .eyebrow { font-size: .62rem; }
+  search label { width: 100%; }
   .cats { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
-  .cats a { font-size: clamp(.78rem, 3.5vw, .9rem); }
+  .cats a { min-height: 24px; font-size: clamp(.78rem, 3.5vw, .9rem); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .post-list a, .post-list a::after { transition: transform .25s var(--ease-editorial), opacity .25s; }

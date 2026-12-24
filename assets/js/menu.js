@@ -8,10 +8,10 @@ function setMenu(open) {
 }
 
 nav.classList.add('collapsible');
+matchMedia('(max-width: 860px)').addEventListener('change', () => setMenu(false));
 toggle.addEventListener('click', () => {
   const open = !nav.classList.contains('open');
   setMenu(open);
-  if (open) nav.querySelector('.navlinks a').focus();
 });
 
 document.addEventListener('click', event => {

@@ -12,7 +12,9 @@ function shareQuestion(q){
   const text = `Ask me this: "${q}"\n\nA question from Out Loud Together, conversation cards for queer couples. Draw one yourself:`;
   const m = document.getElementById('shareMsg');
   if (navigator.share) {
-    navigator.share({title:'A question for us', text, url}).catch(()=>{});
+    navigator.share({title:'A question for us', text, url}).catch(error => {
+      if (error.name !== 'AbortError') m.textContent = 'Copy this: ' + q;
+    });
   } else if (navigator.clipboard) {
     navigator.clipboard.writeText(text + ' ' + url).then(
       () => { m.textContent = 'Copied. Paste it in a text to your partner.'; },
@@ -31,11 +33,12 @@ function drawCard() {
   current = (current + 1) % cards.length;
   const { theme, num, q } = cards[current];
   card.dataset.theme = theme;
-  card.setAttribute('aria-label', `${theme}. ${q} Card ${num} of 105. Draw another card.`);
+  document.getElementById('card-status').textContent = `${theme}. ${q} Card ${num} of 105.`;
   card.innerHTML = `
     <span class="tag">${theme}</span>
     <span class="question">${q}</span>
-    <span class="foot">${num} / 105</span>`;
+    <span class="foot">${num} / 105</span>
+    <span class="visually-hidden">Draw another card</span>`;
   draw.querySelector('span').textContent = 'Draw another card';
   document.getElementById('hint').hidden = true;
   share.hidden = false;
@@ -54,6 +57,7 @@ draw.addEventListener('click', () => {
   drawCard();
   // Only bring the deck into view when the cover is first turned over.
   if (firstDraw && document.activeElement === draw && card.getBoundingClientRect().bottom > window.innerHeight) {
+    card.focus({ preventScroll: true });
     card.scrollIntoView({ block: 'center' });
   }
 });
